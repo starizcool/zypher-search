@@ -3,52 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <title>Zypher Search</title>
-
 <style>
 body {
     background: black;
-    font-family: Arial, sans-serif;
     color: white;
+    font-family: Arial;
     text-align: center;
     margin: 0;
 }
-
-.search-container {
-    margin-top: 60px;
+.container {
+    margin-top: 50px;
 }
-
-.search-box {
+input {
+    padding: 15px;
     width: 400px;
-    padding: 14px;
-    font-size: 16px;
     background: black;
-    border: 2px solid white;
     color: white;
+    border: 2px solid white;
     border-radius: 8px;
-    outline: none;
+    font-size: 16px;
 }
-
-.search-box:focus {
+input:focus {
     box-shadow: 0 0 15px white;
 }
-
-.search-button {
-    margin-top: 15px;
-    padding: 12px 20px;
-    font-size: 16px;
-    background: white;
-    color: black;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.search-button:hover {
-    background: black;
-    color: white;
-    border: 2px solid white;
-}
-
 iframe {
     margin-top: 30px;
     width: 95%;
@@ -58,22 +35,21 @@ iframe {
 }
 </style>
 </head>
-
 <body>
 
-<div class="search-container">
-    <input type="text" id="query" class="search-box" placeholder="Search Zypher">
-    <br>
-    <button onclick="searchDuck()" class="search-button">Search</button>
+<div class="container">
+    <form onsubmit="searchDDG(); return false;">
+        <input type="text" id="search" placeholder="Search Zypher">
+    </form>
 </div>
 
-<iframe id="results-frame"></iframe>
+<iframe id="results"></iframe>
 
 <script>
-function searchDuck() {
-    var query = document.getElementById("query").value;
-    var url = "https://duckduckgo.com/?q=" + encodeURIComponent(query);
-    document.getElementById("results-frame").src = url;
+function searchDDG() {
+    var q = document.getElementById("search").value;
+    document.getElementById("results").src =
+        "https://duckduckgo.com/html/?q=" + encodeURIComponent(q);
 }
 </script>
 
